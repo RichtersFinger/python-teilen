@@ -1,51 +1,40 @@
 # teilen
 
-A simple application to share data via http with python flask backend and react frontend.
+A simple no-dependencies application to share data via http with a Python [webcan](https://github.com/RichtersFinger/webcan) backend and plain HTML/CSS/JavaScript frontend.
 
 Share the contents of a local directory with a single command over the network.
 
 It features
 * a lightweight and responsive interface,
-* downloads for entire directories as ZIP-files, and
-* a simple authentication-system.
+* downloads for entire directories/multi-file selections as ZIP-files, and
+* a simple authentication-scheme.
 
 See the [demo-gallery](https://github.com/RichtersFinger/python-teilen/blob/main/gallery/gallery.md) for some impressions.
 
 ## Install
 `teilen` can be installed using `pip` by entering
-```
+```bash
 pip install teilen
 ```
 It is recommended to use a virtual environment
-```
+```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
 ## Run
 After installing, run the `teilen`-application with
-```
+```bash
 teilen <path/to/directory>
 ```
-By default, the web-UI is available at `http://localhost:27183`.
+By default, the web-UI is available at `http://localhost:27183` and bound to `0.0.0.0`.
 If you are done, stop by hitting `Ctrl`+`C`.
 
-### Command line options
-* the last argument to the cli is interpreted as the path to the directory that should be shared, e.g.,
-  ```
-  teilen <options> <path/to/directory>
-  ```
-  omit to share the current working directory
-* `-p`, `--password`: (optionally) set a password that is required to access the share
-
-  If the option is set, authentication is required for any content-related endpoints of the `teilen`-API.
-  The primary method for authentication is the session-cookie (`teilen_session`).
-  An alternative authentication method is implemented via a custom request-header `X-Teilen-Auth`.
-* `--port`: (optionally) changes the port that the application is running on (default is 27183)
+Run `teilen -h` for a description of command line options like requiring a password or changing the network host/port.
 
 ## Update
 Run
-```
+```bash
 pip install teilen --upgrade
 ```
 to get the latest version.
@@ -56,29 +45,15 @@ The following environment variables can be set to configure `teilen`:
 - `WORKING_DIR` [DEFAULT \<cwd>] path to the shared directory (see also the argument to the cli)
 - `PASSWORD` [DEFAULT null] optional password to access the share (see also the cli-option `-p`, `--password`)
 - `PORT` [DEFAULT 27183] teilen port (see also the cli-option `--port`)
-- `SECRET_KEY` [DEFAULT \<random uuid>] secret key
-- `ARCHIVE_BUILD_CONCURRENCY` [DEFAULT 3] number of concurrent archive built-jobs
+- `BIND` [DETAULT 0.0.0.0] teilen network host (see also the cli-option `--bind`)
+- `ARCHIVES_TTL` [DEFAULT 3600] time-to-live for temporary archive files; older files are cleaned up automatically
 - `TMPDIR` [DEFAULT \<system tmp-directory>] temporary directory where archives are stored
 
 ### Running in dev-mode
-The development setup requires both `python3` and the node package manager `npm` to be installed.
-Contrary to the pure python production server, back- and frontend are run separately in the development context.
+The development setup can be run locally or through Docker.
+Simply run `docker compose up` for a minimal setup that serves the app at `http://localhost:5000` on the host-machine.
 
-To run the backend server, enter
-```
-cd backend
-python3 -m venv venv
-source venv/bin/activate
-pip install .
-pip install -r dev-requirements.txt
-MODE=dev flask run
-```
+The backend is configured with hot-reload.
+While the frontend client does not require a build step, there is not auto-reload set up (so reload after updating files).
 
-Based on pre-defined scripts, the frontend development server can be started with
-```
-cd frontend
-npm install
-npm start
-```
-
-The client can then be accessed via the node-development server at `http://localhost:3000`.
+There is also a `Makefile` for interacting with the Dockerized setup.
