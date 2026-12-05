@@ -86,7 +86,7 @@ class SelectionDownload extends Base {
       // download single file
       if (targets.length === 1 && targets[0].kind === Kind.file.id) {
         window.open(
-          `/files/${[...LocationStore.location, this.id].join("/")}`,
+          `/files/${[...LocationStore.location, targets[0].id].join("/")}`,
           "_blank",
         );
         return;
