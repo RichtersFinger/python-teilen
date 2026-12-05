@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.0] - 2026-12-05
+
+- full remake with plain Python and HTML/CSS/JS
+
 ## [0.6.1] - 2025-10-11
 
 ### Fixed
