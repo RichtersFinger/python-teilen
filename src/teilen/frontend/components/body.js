@@ -44,7 +44,7 @@ class Body extends Base {
       padding: var(--size-1);
       overflow-y: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(var(--size-24), 0.1fr));
+      grid-template-columns: repeat(auto-fill, minmax(var(--size-24), 1fr));
       grid-auto-rows: max-content;
       gap: var(--size-3);
     }
