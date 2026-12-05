@@ -25,6 +25,9 @@ class LoginModal extends BaseModal {
       font: inherit;
       color: inherit;
     }
+    input:focus {
+      box-shadow: var(--size-05) var(--size-05) var(--size-1) rgba(0, 0, 0, 0.2);
+    }
     .error {
       color: red;
     }
@@ -39,6 +42,7 @@ class LoginModal extends BaseModal {
           <h2 class="modal-title">Password Required</h2>
           <hr class="modal-separator" />
           <div class="modal-body">
+            <span>Please enter the password:</span>
             <input id="${idPassword}" type="password" />
             <span id="${idError}" class="error" style="display: none"></span>
           </div>
