@@ -80,15 +80,22 @@ class Body extends Base {
 
   async updateBody() {
     const location = LocationStore.location.join("/");
-    const response = await fetch(
-      "/api/v1/items?" +
-        new URLSearchParams({ path: encodeURIComponent(location) }),
-    );
-    if (!response.ok) {
+    try {
+      const response = await fetch(
+        "/api/v1/items?" +
+          new URLSearchParams({ path: encodeURIComponent(location) }),
+      );
+      if (!response.ok) {
+        alert(`Failed to look up location '${location}'`);
+        this.items = [];
+      } else {
+        this.items = (await response.json()).data.items;
+      }
+    } catch (e) {
       alert(`Failed to look up location '${location}'`);
-      return;
+      console.error(e);
+      this.items = [];
     }
-    this.items = (await response.json()).data.items;
 
     this.renderItems();
   }
