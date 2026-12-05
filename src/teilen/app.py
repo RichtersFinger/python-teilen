@@ -177,6 +177,13 @@ Arguments:
             index += 2
             continue
 
+        if sys.argv[index].startswith("-"):
+            print(
+                f"Unknown command line option '{sys.argv[index]}'.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+
         # working directory (should by the last and a singular argument)
         if len(sys.argv) > index + 1:
             print(
