@@ -6,7 +6,8 @@ Share the contents of a local directory with a single command over the network.
 
 It features
 * a lightweight and responsive interface,
-* downloads for entire directories/multi-file selections as ZIP-files, and
+* downloads for entire directories/multi-file selections as ZIP-files,
+* (optional) file upload, and
 * a simple authentication-scheme.
 
 See the [demo-gallery](https://github.com/RichtersFinger/python-teilen/blob/main/gallery/gallery.md) for some impressions.
