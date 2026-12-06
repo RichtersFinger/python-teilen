@@ -9,5 +9,6 @@ services:
       - "./:/teilen"
     environment:
       WORKING_DIR: "/teilen"
+      ALLOW_UPLOAD: "1"
     working_dir: "/teilen"
     command: [ "sh", "-c", "pip install --uploaded-prior-to P14D -e '.[dev]' && python app.dev.py" ]
