@@ -106,7 +106,7 @@ class Item extends Base {
 
   attributeChangedCallback(name, _, newValue) {
     if (name === attrId) {
-      this.shadowRoot.getElementById(idLabel).innerText = newValue;
+      this.shadowRoot.getElementById(idLabel).textContent = newValue;
     }
     if (name === attrKind) {
       this.shadowRoot.getElementById(idImg).src =

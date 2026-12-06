@@ -95,12 +95,12 @@ class SelectionDownloadModal extends BaseModal {
         ((this._status?.progress ?? 0) / (this._status?.totalFiles ?? 1)) * 100,
       );
       if (this._status?.completed) {
-        this.shadowRoot.getElementById(idInfo).innerText =
+        this.shadowRoot.getElementById(idInfo).textContent =
           "Your download is ready.";
         this.shadowRoot.getElementById(idBtnDownload).removeAttribute("disabled");
         clearInterval(this._interval);
       } else {
-        this.shadowRoot.getElementById(idInfo).innerText =
+        this.shadowRoot.getElementById(idInfo).textContent =
           "Preparing download ...";
       }
     });

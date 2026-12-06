@@ -12,6 +12,7 @@ from uuid import uuid4
 import zipfile
 from tempfile import mkdtemp
 import atexit
+from itertools import count
 
 from teilen.webcan import Handler, StaticHandler, Response, Request, HTTPError
 from teilen.config import AppConfig
@@ -118,6 +119,7 @@ class ConfigurationHandler(Handler):
             {
                 "version": self.version,
                 "passwordRequired": self.config.password is not None,
+                "allowUpload": self.config.allow_upload,
             }
         )
 
@@ -388,3 +390,61 @@ class ArchiveHandler(Handler):
             target=self.create_archive, args=(job, location), daemon=True
         ).start()
         return Response.json({"id": job.id_})
+
+
+class UploadHandler(Handler):
+    """Upload API-handler."""
+
+    path = "/upload"
+
+    def __init__(self, config: AppConfig, **kwargs):
+        super().__init__(**kwargs)
+        self.config = config
+
+    def post(self, request: Request) -> Response:
+        """
+        Validate destination, try to resolve conflicts, and write to disk.
+
+        Expects raw file data to be sent in body and desired destination in
+        X-Teilen-Upload-Destination-header.
+        """
+        AuthHandler.require_password(self.config.password, request)
+
+        if request.content_length <= 0:
+            raise HTTPError(400, "Empty upload body")
+
+        _destination = (
+            self.config.working_dir
+            / unquote(
+                request.headers.get(
+                    "X-Teilen-Upload-Destination", "uploaded-file"
+                )
+            )
+        ).resolve()
+
+        if not _destination.relative_to(self.config.working_dir):
+            raise HTTPError(401, "Bad destination")
+
+        # try resolving name conflicts
+        for i in count(0):
+            if i > 99:
+                raise HTTPError(400, "Unresolvable name conflict")
+            destination = (
+                _destination
+                if i == 0
+                else _destination.with_stem(f"{_destination.stem} ({i})")
+            )
+            try:
+                destination.touch(exist_ok=False)
+            except FileExistsError:
+                continue
+            break
+
+        with destination.open("wb") as file:
+            while True:
+                chunk = request.read_body(64 * 1024)
+                if not chunk:
+                    break
+                file.write(chunk)
+
+        return Response.text("CREATED", 201)

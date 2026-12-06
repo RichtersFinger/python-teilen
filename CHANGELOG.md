@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.0] - 2026-12-06
+
+- implement file upload
+
 ## [1.0.0] - 2026-12-05
 
 - full remake with plain Python and HTML/CSS/JS

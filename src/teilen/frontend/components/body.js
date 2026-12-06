@@ -3,6 +3,7 @@ import { formatTooltip } from "../lib.js";
 
 import "./location-indicator.js";
 import "./selection-download.js";
+import "./selection-upload.js";
 import "./spinner.js";
 import "./item.js";
 
@@ -10,6 +11,7 @@ import { Session } from "../data/session.js";
 import { ItemsActions } from "../data/items.js";
 import { LocationStore, LocationSubscriptions } from "../data/location.js";
 import { BodySingleton, ToolbarSingleton } from "../singletons.js";
+import { configuration } from "../data/configuration.js";
 
 const idInnerBottom = "inner-bottom";
 
@@ -57,7 +59,12 @@ class Body extends Base {
       <div class="outer">
         <div class="inner-top">
           <teilen-location-indicator></teilen-location-indicator>
-          <teilen-selection-download></teilen-selection-download>
+          <div style="display: flex; flex-direction: row; gap: var(--size-2);">
+            ${configuration.allowUpload
+              ? "<teilen-selection-upload></teilen-selection-upload>"
+              : ""}
+            <teilen-selection-download></teilen-selection-download>
+          </div>
         </div>
         <div id="${idInnerBottom}" class="inner-bottom">
           <teilen-spinner></teilen-spinner>

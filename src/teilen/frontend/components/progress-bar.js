@@ -60,7 +60,7 @@ class ProgressBar extends Base {
     this.shadowRoot
       .getElementById(idInner)
       .style.setProperty("--progress", this._progress);
-    this.shadowRoot.getElementById(idAnnotation).innerText = `${this._progress}%`;
+    this.shadowRoot.getElementById(idAnnotation).textContent = `${this._progress}%`;
   }
 }
 

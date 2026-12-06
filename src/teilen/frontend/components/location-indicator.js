@@ -64,10 +64,10 @@ class Location extends Base {
     for (const s of LocationStore.location) {
       currentLocation.push(s);
       const separator = document.createElement("span");
-      separator.innerText = "/";
+      separator.textContent = "/";
       const segment = document.createElement("span");
       segment.classList.add("segment");
-      segment.innerText = s;
+      segment.textContent = s;
       let navigationTarget = [...currentLocation];
       segment.addEventListener("click", () =>
         LocationActions.navigateAbsolute(navigationTarget),
