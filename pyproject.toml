@@ -11,7 +11,7 @@ maintainers = [
 ]
 dependencies = []
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: End Users/Desktop",
     "Topic :: Communications",
     "Topic :: Communications :: File Sharing",
