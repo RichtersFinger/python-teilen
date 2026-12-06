@@ -3,6 +3,7 @@
 ## [1.2.0] - 2026-12-??
 
 - add mobile frontend
+- fixed double-encoding issue in API requests for GET-`/api/v1/items`
 - fixed low file upload limit
 - fixed bad error code when trying to escape upload dir
 

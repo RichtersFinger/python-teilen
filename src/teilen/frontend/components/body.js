@@ -93,8 +93,7 @@ class Body extends Base {
     const location = LocationStore.location.join("/");
     try {
       const response = await fetch(
-        "/api/v1/items?" +
-          new URLSearchParams({ path: encodeURIComponent(location) }),
+        "/api/v1/items?" + new URLSearchParams({ path: location }),
       );
       if (!response.ok) {
         alert(`Failed to look up location '${location}'`);
