@@ -72,7 +72,7 @@ class LoginModal extends BaseModal {
             errorElement.textContent = "Bad password.";
             errorElement.style.display = "";
           } else {
-            errorElement.innerText = `Failed (${r.status}): ${r.statusText}`;
+            errorElement.textContent = `Failed (${r.status}): ${r.statusText}`;
             errorElement.style.display = "";
           }
         }
