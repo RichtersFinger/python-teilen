@@ -29,6 +29,7 @@ class Main extends Base {
     .body-outer {
       display: flex;
       flex: 1;
+      min-height: 0;
     }
   `;
 

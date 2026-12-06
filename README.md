@@ -5,7 +5,7 @@ A simple no-dependencies application to share data via http with a Python [webca
 Share the contents of a local directory with a single command over the network.
 
 It features
-* a lightweight and responsive interface,
+* a lightweight and responsive (desktop and mobile) web interface,
 * downloads for entire directories/multi-file selections as ZIP-files,
 * (optional) file upload, and
 * a simple authentication-scheme.

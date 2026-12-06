@@ -1,7 +1,8 @@
 # Changelog
 
-## [1.1.1] - 2026-12-??
+## [1.2.0] - 2026-12-??
 
+- add mobile frontend
 - fixed low file upload limit
 - fixed bad error code when trying to escape upload dir
 

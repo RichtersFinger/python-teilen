@@ -10,6 +10,7 @@ modalSheet.replaceSync(css`
     padding: 0;
     box-shadow: var(--size-1) var(--size-1) var(--size-3) rgba(0, 0, 0, 0.2);
     width: var(--modal-size, var(--size-80));
+    font-size: var(--size-4);
   }
   .modal::backdrop {
     background: rgba(0, 0, 0, 0.5);

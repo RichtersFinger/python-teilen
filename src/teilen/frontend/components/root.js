@@ -22,7 +22,7 @@ class Root extends Base {
     .header {
       flex-shrink: 0;
       width: 100%;
-      height: 44px;
+      height: var(--size-12);
       box-sizing: border-box;
       background-color: white;
       padding: 4px;
@@ -32,6 +32,7 @@ class Root extends Base {
     .main {
       display: flex;
       flex: 1;
+      min-height: 0;
     }
   `;
 

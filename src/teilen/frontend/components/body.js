@@ -20,10 +20,12 @@ class Body extends Base {
     :host {
       display: flex;
       flex: 1;
+      min-height: 0;
     }
     .outer {
       width: 100%;
-      max-height: 85vh;
+      flex: 1;
+      min-height: 0;
       padding: var(--size-3);
       background-color: var(--gray-0);
       border-radius: var(--size-3);
@@ -32,6 +34,7 @@ class Body extends Base {
       gap: var(--size-4);
       align-items: start;
       justify-content: start;
+      box-sizing: border-box;
     }
     .inner-top {
       width: 100%;
@@ -42,7 +45,8 @@ class Body extends Base {
     }
     .inner-bottom {
       width: 100%;
-      height: 100%;
+      flex: 1;
+      min-height: 0;
       padding: var(--size-1);
       overflow-y: auto;
       display: grid;
