@@ -2,6 +2,7 @@
 
 ## [1.1.1] - 2026-12-??
 
+- fixed low file upload limit
 - fixed bad error code when trying to escape upload dir
 
 ## [1.1.0] - 2026-12-06
