@@ -65,7 +65,8 @@ def print_welcome_message(config: AppConfig) -> None:
                 else str(config.working_dir)
             ),
         ]
-        + (["Password protection is active."] if config.password is not None else [])
+        + (["Password protection is enabled."] if config.password is not None else [])
+        + (["File upload is enabled."] if config.allow_upload else [])
         + (
             ["", "The following addresses have been detected automatically:"]
             if url_options
@@ -96,6 +97,7 @@ def app_factory(config: AppConfig) -> App:
     archive_handler = api.ArchiveHandler(config)
     archive_handler.plan_cleanup()
     app_.register("/api/v1", archive_handler)
+    app_.register("/api/v1", api.UploadHandler(config, max_content_length=config.upload_limit))
     app_.register(
         "/files", api.ProtectedStaticHandler(config, target=config.working_dir)
     )
@@ -120,6 +122,11 @@ Options:
   -h, --help                        Output this message and exit.
   -p, --password                    Set a password-requirement for this
                                     share.
+  --allow-upload                    Allow file uploads.
+                                    [Default {config.allow_upload}]
+  --upload-limit                    Set a specific maximum file size for
+                                    uploads in bytes.
+                                    [Default {config.upload_limit}]
   --port                            Set a specific port to run on.
                                     [Default {config.port}]
   --bind                            Set a specific network host to run on.
@@ -148,6 +155,25 @@ Arguments:
                 )
                 sys.exit(1)
             config.password = sys.argv[index + 1]
+            index += 2
+            continue
+
+        # allow upload
+        if sys.argv[index] in ["--allow-upload"]:
+            config.allow_upload = True
+            index += 1
+            continue
+
+        # upload limit
+        if sys.argv[index] in ["--upload-limit"]:
+            if len(sys.argv) <= index + 1:
+                print(
+                    "\033[1;31mERROR\033[0m: "
+                    + f"Missing value for option '{sys.argv[index]}'.",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            config.upload_limit = int(sys.argv[index + 1])
             index += 2
             continue
 
