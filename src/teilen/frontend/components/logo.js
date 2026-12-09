@@ -12,8 +12,9 @@ class Logo extends Base {
 
     .logo-text {
       font-weight: bold;
-      font-size: larger;
+      font-size: var(--size-5);
       user-select: none;
+      padding-left: var(--size-1);
     }
   `;
 

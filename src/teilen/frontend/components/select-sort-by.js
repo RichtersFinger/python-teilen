@@ -30,6 +30,7 @@ class SortBySelect extends Base {
       width: 100%;
       box-sizing: border-box;
       cursor: pointer;
+      font-size: var(--size-4);
     }
     .outer:focus-within {
       box-shadow: var(--size-05) var(--size-05) var(--size-1) rgba(0, 0, 0, 0.2);

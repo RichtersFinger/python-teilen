@@ -422,7 +422,7 @@ class UploadHandler(Handler):
             )
         ).resolve()
 
-        if not _destination.relative_to(self.config.working_dir):
+        if not _destination.is_relative_to(self.config.working_dir):
             raise HTTPError(401, "Bad destination")
 
         # try resolving name conflicts

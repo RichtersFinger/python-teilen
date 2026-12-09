@@ -23,7 +23,7 @@ class Location extends Base {
       gap: var(--size-1);
     }
     .inner {
-      translate: 0 var(--size-1);
+      translate: 0 var(--size-05);
       display: flex;
       flex-direction: row;
       gap: var(--size-1);

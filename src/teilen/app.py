@@ -122,6 +122,9 @@ Options:
   -h, --help                        Output this message and exit.
   -p, --password                    Set a password-requirement for this
                                     share.
+  --archives-ttl                    Set time to live for temporary archives
+                                    (multi-file downloads) in seconds.
+                                    [Default {config.archives_ttl}]
   --allow-upload                    Allow file uploads.
                                     [Default {config.allow_upload}]
   --upload-limit                    Set a specific maximum file size for
@@ -155,6 +158,19 @@ Arguments:
                 )
                 sys.exit(1)
             config.password = sys.argv[index + 1]
+            index += 2
+            continue
+
+        # archives ttl
+        if sys.argv[index] in ["--archives-ttl"]:
+            if len(sys.argv) <= index + 1:
+                print(
+                    "\033[1;31mERROR\033[0m: "
+                    + f"Missing value for option '{sys.argv[index]}'.",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            config.archives_ttl = float(sys.argv[index + 1])
             index += 2
             continue
 
