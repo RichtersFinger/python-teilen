@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.2.0] - 2026-12-??
+## [1.2.0] - 2026-12-09
 
 - add download archive-time to live setting to cli as `--archives-ttl`
 - improve item selection options for desktop (ctrl+click to unselect target)
