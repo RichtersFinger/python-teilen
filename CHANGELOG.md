@@ -2,6 +2,7 @@
 
 ## [1.2.0] - 2026-12-??
 
+- add download archive-time to live setting to cli as `--archives-ttl`
 - improve item selection options for desktop (ctrl+click to unselect target)
 - add mobile frontend
 - fixed double-encoding issue in API requests for GET-`/api/v1/items`
