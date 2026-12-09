@@ -1,7 +1,9 @@
 import Base from "./base.js";
 
-import { ItemsActions } from "../data/items.js";
+import { ItemsActions, ItemsStore } from "../data/items.js";
 import { LocationStore, LocationActions } from "../data/location.js";
+import { isMobile } from "../data/configuration.js";
+import { attachLongPress } from "../lib.js";
 
 export const Kind = {
   directory: {
@@ -70,28 +72,12 @@ class Item extends Base {
       return;
     }
     this.setAttribute(attrKind, value);
-
-    if (value === Kind.directory.id) {
-      this.shadowRoot
-        .getElementById(idRoot)
-        .addEventListener("dblclick", () =>
-          LocationActions.navigateRelative(this.id),
-        );
-    }
-    if (value === Kind.file.id) {
-      this.shadowRoot
-        .getElementById(idRoot)
-        .addEventListener("dblclick", () =>
-          window.open(
-            `/files/${[...LocationStore.location, this.id].join("/")}`,
-            "_blank",
-          ),
-        );
-    }
   }
 
   get selected() {
-    return this.shadowRoot.getElementById(idRoot).classList.contains("selected");
+    return this.shadowRoot
+      .getElementById(idRoot)
+      .classList.contains("selected");
   }
 
   select() {
@@ -129,12 +115,47 @@ class Item extends Base {
       </div>
     `;
 
-    this.shadowRoot.getElementById(idRoot).addEventListener("click", (e) => {
-      e.stopPropagation();
-      const itemId = this.getAttribute(attrId);
-      if (!e.ctrlKey) ItemsActions.clearSelection();
-      ItemsActions.selectItem(itemId);
-    });
+    const rootElement = this.shadowRoot.getElementById(idRoot);
+    if (isMobile) {
+      attachLongPress(rootElement, () => {
+        if (this.selected) ItemsActions.unselectItem(this.id);
+        else ItemsActions.selectItem(this.id);
+      });
+      rootElement.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const selectMode = !!Object.values(ItemsStore).find(
+          (el) => el.selected,
+        );
+        if (selectMode) {
+          if (this.selected) ItemsActions.unselectItem(this.id);
+          else ItemsActions.selectItem(this.id);
+        } else {
+          if (this.kind === Kind.directory.id)
+            LocationActions.navigateRelative(this.id);
+          else
+            window.open(
+              `/files/${[...LocationStore.location, this.id].join("/")}`,
+              "_blank",
+            );
+        }
+      });
+    } else {
+      rootElement.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!e.ctrlKey) ItemsActions.clearSelection();
+        if (this.selected) ItemsActions.unselectItem(this.id);
+        else ItemsActions.selectItem(this.id);
+      });
+      rootElement.addEventListener("dblclick", () => {
+        if (this.kind === Kind.directory.id)
+          LocationActions.navigateRelative(this.id);
+        else
+          window.open(
+            `/files/${[...LocationStore.location, this.id].join("/")}`,
+            "_blank",
+          );
+      });
+    }
   }
 
   connectedCallback() {
